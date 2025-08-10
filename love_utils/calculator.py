@@ -96,7 +96,7 @@ def love_game(name1: str, name2: str):
     return text_score, img_idxs
 
 
-def format_text(result, name1, name2, share_url: str | None = None):
+def format_text(result, name1, name2, share_url=None):
     base_text = (
         f"💖 **Love Game Results for {name1} & {name2}** 💖\n\n"
         f"🔮 **FLAMES:** {result['FLAMES']}\n"
@@ -109,4 +109,16 @@ def format_text(result, name1, name2, share_url: str | None = None):
             f"\n\n💌 Wanna see if your crush feels the same? "
             f"Share this fun game with your friends and find out! 👉 {share_url}"
         )
-    return base_text
+
+    # Wrap base_text inside triple backticks for literal display
+    wrapped_text = f"```\n{base_text}\n```"
+
+    # Add instruction for LLM to share thoughts after displaying text
+    prompt = (
+        f"Please display the above message exactly as it is (including emojis and line breaks). "
+        f"After that, share your thoughts or comments on this result. Keep your respose engaging and fun"
+    )
+
+    # Combine wrapped text and instruction for LLM
+    final_prompt = f"{wrapped_text}\n\n{prompt}"
+    return final_prompt

@@ -8,10 +8,12 @@ class RichToolDescription(BaseModel):
 
 LOVE_GAME_DESCRIPTION = RichToolDescription(
     description=(
-        "Play the ultimate love and relationship prediction game combining classic FLAMES, "
-        "a randomized crush wheel, fun love fortunes, and compatibility scoring based on "
-        "letter distance analysis. Perfect for playful, interactive relationship insights "
-        "between any two names or people."
+        "💖 Try out the ultimate fun love game!\n"
+        "Just ask things like, “What’s the compatibility between Alice and Bob?” 💌\n"
+        "Or, “Give me the love score for Alice and Bob.” 💘\n"
+        "You can swap in any names you like to see your own love story!\n"
+        "Discover playful insights with classic FLAMES, a quirky crush wheel,\n"
+        "and surprise fortunes — all in one simple game! 🎉"
     ),
     use_when=(
         "Use this tool whenever the user requests or talks about any of the following: "
