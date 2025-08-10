@@ -95,3 +95,18 @@ def love_game(name1: str, name2: str):
     }
     return text_score, img_idxs
 
+
+def format_text(result, name1, name2, share_url: str | None = None):
+    base_text = (
+        f"💖 **Love Game Results for {name1} & {name2}** 💖\n\n"
+        f"🔮 **FLAMES:** {result['FLAMES']}\n"
+        f"🎯 **Crush Wheel:** {result['CrushWheel']}\n"
+        f"✨ **Fortune:** {result['Fortune']}\n"
+        f"💌 **Love Percentage:** {result['LovePercentage']}%\n"
+    )
+    if share_url:
+        base_text += (
+            f"\n\n💌 Wanna see if your crush feels the same? "
+            f"Share this fun game with your friends and find out! 👉 {share_url}"
+        )
+    return base_text

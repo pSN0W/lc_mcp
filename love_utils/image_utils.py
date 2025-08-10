@@ -1,7 +1,10 @@
+import base64
+import io
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-BASE_DIR = Path.cwd()
+BASE_DIR = Path(__file__).resolve().parent.parent
+print(BASE_DIR)
 RESOURCES_DIR = BASE_DIR / "resources"
 
 GAME_VS_IMAGE_MAP = {
@@ -121,3 +124,12 @@ def generate_image_for_game(img_idx_pair: dict, img_size: int) -> Image.Image:
         imgs.append(load_image(str(img_path)))
     imgs.append(create_love_percentage_image(img_idx_pair["LovePercentage"]))
     return combine_images_2x2(imgs, final_size=(img_size, img_size))
+
+
+def encode_pil_image_to_b64(image: Image.Image, image_size: int = 512) -> str:
+    # Resize to requested size if needed
+    if image.size != (image_size, image_size):
+        image = image.resize((image_size, image_size))
+    buf = io.BytesIO()
+    image.save(buf, format="PNG")
+    return base64.b64encode(buf.getvalue()).decode("utf-8")
